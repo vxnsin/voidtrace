@@ -27,7 +27,7 @@ refinement is worth on average.
 Your warframe.market account lives in the app. Sell straight from your inventory at the
 cheapest online price or post a buy order, edit and hide listings, read your chats. When a
 trade finishes in game, VoidTrace asks which listing it was, closes the order on the market,
-logs the sale and takes it off your inventory. Your market status follows the game — in a
+logs the sale and takes it off your inventory. Your market status follows the game: in a
 mission, in the orbiter, and invisible once you quit, so nobody whispers a player who left.
 
 Widgets sit on top of the game where you put them: world cycles, fissures filtered your way,
@@ -68,9 +68,9 @@ state for the widgets) and GitHub (update check). If you add a Discord webhook, 
 too. Nothing else leaves your PC.
 
 > [!IMPORTANT]
-> Reading the inventory from the game process is **off by default**. When you turn it on,
+> Reading the inventory from the game process is off by default. When you turn it on,
 > VoidTrace locates the inventory document the game received at login and reads it with
-> `ReadProcessMemory` — no injection, no hooks, no offsets, nothing written. Overwolf
+> `ReadProcessMemory`, with no injection, no hooks, no offsets and nothing written. Overwolf
 > companions read the same data, but outside Overwolf it is not covered by DE's third-party
 > policy. Your call.
 
@@ -110,7 +110,7 @@ cargo run --release -p wfc-core --example scan_watch   # poll the running game f
 window keeps it there, quit from the tray icon.
 
 **Account id** is only needed for the profile endpoint. With the inventory read on, VoidTrace takes it
-from the game at login; there is no public page that shows it any more. Don't spam the endpoint — DE rate-limits by IP.
+from the game at login; there is no public page that shows it any more. Don't spam the endpoint, DE rate-limits by IP.
 
 **Reward crop** sets where the OCR looks, in fractions of the screen; *Test OCR now* and
 *Preview overlay* help tune it for non-16:9 screens.
