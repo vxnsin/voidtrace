@@ -29,6 +29,10 @@ updates:
       time: "05:00"
       timezone: Europe/Berlin
     open-pull-requests-limit: 2
+    ignore:
+      # xcap 0.9 needs a newer libspa than the ubuntu-22.04 runner ships
+      - dependency-name: "xcap"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
     groups:
       cargo-minor-patch:
         applies-to: version-updates
