@@ -20,7 +20,7 @@ strsim = "0.11"
 dirs = "5"
 uuid = { version = "1", features = ["v4"] }
 parking_lot = "0.12"
-xcap = "0.4"
+xcap = "0.9"
 memchr = "2"
 tokio-tungstenite = { version = "0.24", features = ["rustls-tls-webpki-roots"] }
 futures-util = "0.3"
