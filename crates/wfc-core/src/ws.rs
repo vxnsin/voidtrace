@@ -134,13 +134,13 @@ async fn run(token: Option<&str>, subs: &[Value], rx: &mut mpsc::Receiver<Comman
     let _ = ev.send(WsEvent::Connected);
 
     if let Some(token) = token {
-        sink.send(Message::Text(
+        sink.send(Message::text(
             json!({ "route": "@wfm|cmd/auth/signIn", "id": "signin", "payload": { "token": token } }).to_string(),
         ))
         .await?;
     }
     for s in subs {
-        sink.send(Message::Text(s.to_string())).await?;
+        sink.send(Message::text(s.to_string())).await?;
     }
 
     let mut seq = 0u64;
@@ -150,13 +150,13 @@ async fn run(token: Option<&str>, subs: &[Value], rx: &mut mpsc::Receiver<Comman
                 let Some(cmd) = cmd else { return Ok(()) };
                 match cmd {
                     Command::Close => { let _ = sink.send(Message::Close(None)).await; return Ok(()); }
-                    Command::Send(v) => { sink.send(Message::Text(v.to_string())).await?; }
+                    Command::Send(v) => { sink.send(Message::text(v.to_string())).await?; }
                     Command::SetStatus { status, duration, activity } => {
                         seq += 1;
                         let mut payload = json!({ "status": status });
                         if let Some(d) = duration { payload["duration"] = d.into(); } else { payload["duration"] = Value::Null; }
                         payload["activity"] = activity.map(|a| serde_json::to_value(a).unwrap()).unwrap_or(Value::Null);
-                        sink.send(Message::Text(json!({
+                        sink.send(Message::text(json!({
                             "route": "@wfm|cmd/status/set", "id": format!("status-{seq}"), "payload": payload
                         }).to_string())).await?;
                     }
